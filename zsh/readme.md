@@ -1,10 +1,28 @@
 # Zsh 配置说明
 
-本目录为 Zsh 配置（通过 GNU Stow 软链至 `$HOME`），基于 [Oh My Zsh](https://ohmyz.sh/) 管理插件，Prompt 由 [Starship](https://starship.rs/) 接管。
+本目录为 Zsh 配置（通过 GNU Stow 软链至 `$HOME`），使用 [Zinit](https://github.com/zdharma-continuum/zinit)（`zdharma-continuum/zinit`）管理插件，Prompt 由 [Starship](https://starship.rs/) 接管。
+
+## 依赖说明
+
+- **必需**：`git`（用于首次启动自动拉取 Zinit 及插件）、`starship`（终端 Prompt）
+- **可选**：`eza`（`ezaa` / `ezaaa` 别名）、`fastfetch`（交互终端启动 MOTD）
+
+首次启动 Zsh 时，[`.zshrc`](./.zshrc) 会自动将 Zinit 克隆至 `~/.local/share/zinit/zinit.git` 并安装全部声明的插件。自定义命令别名独立存放在 [`.config/zsh/aliases.zsh`](./.config/zsh/aliases.zsh) 中，由 `.zshrc` 自动加载。
+
+## 已启用插件
+
+| 插件 | 用途 |
+| :--- | :--- |
+| `OMZL::git.zsh` + `OMZP::git` | Oh My Zsh 的 Git 快捷别名与辅助函数 |
+| `zsh-users/zsh-completions` | 补充更多 CLI 工具的 Tab 补全定义 |
+| `zsh-users/zsh-autosuggestions` | 根据历史命令提供灰色自动补全建议 |
+| `zdharma-continuum/fast-syntax-highlighting` | 命令行实时语法高亮（配套 Catppuccin Mocha 主题：[`.config/fsh/catppuccin-mocha.ini`](./.config/fsh/catppuccin-mocha.ini)） |
+
+常用维护命令：`zinit self-update`（更新 Zinit）、`zinit update --parallel`（更新全部插件）、`fast-theme -s`（查看当前高亮主题）。
 
 ## 常用 Git 快捷命令
 
-当前 `.zshrc` 启用了 Oh My Zsh 的 `git` 插件（`plugins=(git)`），提供以下常用 Git 别名（完整定义位于 `~/.oh-my-zsh/plugins/git/git.plugin.zsh`，也可在终端执行 `alias | grep '^g'` 查看）：
+当前 `.zshrc` 通过 Zinit 加载了 Oh My Zsh 的 `git` 插件片段（`OMZP::git`），提供以下常用 Git 别名（也可在终端执行 `alias | grep '^g'` 查看）：
 
 ### 状态与差异查看
 

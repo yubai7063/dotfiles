@@ -1,12 +1,35 @@
-# Path to your Oh My Zsh installation.
-export ZSH="$HOME/.oh-my-zsh"
+# Zinit bootstrap
+ZINIT_HOME="${XDG_DATA_HOME:-${HOME}/.local/share}/zinit/zinit.git"
+if [ ! -d "$ZINIT_HOME" ]; then
+  mkdir -p "$(dirname "$ZINIT_HOME")"
+  git clone https://github.com/zdharma-continuum/zinit.git "$ZINIT_HOME"
+fi
+source "${ZINIT_HOME}/zinit.zsh"
 
-# Prompt is managed by Starship.
-ZSH_THEME=""
+# History & completion basics
+HISTFILE="${HOME}/.zsh_history"
+HISTSIZE=10000
+SAVEHIST=10000
+setopt APPEND_HISTORY SHARE_HISTORY HIST_IGNORE_DUPS HIST_IGNORE_SPACE
 
-plugins=(git)
+zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}'
+zstyle ':completion:*' menu select
 
-source "$ZSH/oh-my-zsh.sh"
+# Plugins (Zinit Turbo mode)
+zinit ice wait lucid
+zinit snippet OMZL::git.zsh
+
+zinit ice wait lucid
+zinit snippet OMZP::git
+
+zinit ice wait lucid blockf atpull'zinit creinstall -q .'
+zinit light zsh-users/zsh-completions
+
+zinit ice wait lucid atload'_zsh_autosuggest_start'
+zinit light zsh-users/zsh-autosuggestions
+
+zinit ice wait lucid atinit'zicompinit; zicdreplay' atload'[[ $FAST_THEME_NAME != catppuccin-mocha ]] && fast-theme -q XDG:catppuccin-mocha'
+zinit light zdharma-continuum/fast-syntax-highlighting
 
 # PATH
 export PATH="$HOME/.local/bin:$PATH"
@@ -16,15 +39,8 @@ if command -v starship >/dev/null 2>&1; then
   eval "$(starship init zsh)"
 fi
 
-# EasyTier 按需组网（macOS 最小安装）
-et() {
-  sudo "$HOME/.local/bin/easytier-core" -c "$HOME/.config/easytier/config.toml"
-}
-
-# Aliases
-alias ezaa='eza -T -L 2'
-alias ezaaa='eza -T -L 3'
-alias cls='clear'
+# Import Aliases 
+[ -f "${XDG_CONFIG_HOME:-$HOME/.config}/zsh/aliases.zsh" ] && source "${XDG_CONFIG_HOME:-$HOME/.config}/zsh/aliases.zsh"
 
 # Machine-local secrets and overrides (not tracked in git)
 [ -f "$HOME/.zshrc.local" ] && source "$HOME/.zshrc.local"
