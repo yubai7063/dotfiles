@@ -6,7 +6,7 @@ Personal dotfiles managed with [GNU Stow](https://www.gnu.org/software/stow/).
 
 - `nvim` (`~/.config/nvim`)
 - `ghostty` (`~/.config/ghostty`)
-- `zsh` (`~/.zshrc`, `~/.zprofile`, `~/.zshenv`)
+- `zsh` (`~/.zshrc`, `~/.zprofile`, `~/.zshenv`, `~/.config/zsh/`, `~/.config/fsh/`)
 - `starship` (`~/.config/starship.toml`)
 - `fastfetch` (`~/.config/fastfetch`)
 - `yazi` (`~/.config/yazi`)
@@ -16,8 +16,13 @@ Personal dotfiles managed with [GNU Stow](https://www.gnu.org/software/stow/).
 ### Initial setup on a new machine
 
 ```bash
-git clone https://github.com/zht7063/dotfiles.git ~/dotfiles
+git clone https://github.com/yubai7063/dotfiles.git ~/dotfiles
 cd ~/dotfiles
+
+# Install packages via Homebrew / Linuxbrew (macOS casks are skipped automatically on Linux)
+brew bundle --file=Brewfile
+
+# Link all dotfiles to $HOME
 ./install.sh
 ```
 
