@@ -3,7 +3,7 @@ return {
   name = "catppuccin",
   priority = 1000,
   opts = {
-    flavour = "latte",
+    flavour = "mocha",
     transparent_background = true,
     custom_highlights = function(colors)
       return {
