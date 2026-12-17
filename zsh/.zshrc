@@ -25,7 +25,7 @@ zinit snippet OMZP::git
 zinit ice wait lucid blockf atpull'zinit creinstall -q .'
 zinit light zsh-users/zsh-completions
 
-zinit ice wait lucid atload'_zsh_autosuggest_start'
+zinit ice wait lucid atload'_zsh_autosuggest_start; bindkey "^y" autosuggest-accept'
 zinit light zsh-users/zsh-autosuggestions
 
 zinit ice wait lucid atinit'zicompinit; zicdreplay' atload'[[ $FAST_THEME_NAME != catppuccin-mocha ]] && fast-theme -q XDG:catppuccin-mocha'

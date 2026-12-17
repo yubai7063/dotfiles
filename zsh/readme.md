@@ -15,7 +15,7 @@
 | :--- | :--- |
 | `OMZL::git.zsh` + `OMZP::git` | Oh My Zsh 的 Git 快捷别名与辅助函数 |
 | `zsh-users/zsh-completions` | 补充更多 CLI 工具的 Tab 补全定义 |
-| `zsh-users/zsh-autosuggestions` | 根据历史命令提供灰色自动补全建议 |
+| `zsh-users/zsh-autosuggestions` | 根据历史命令提供灰色自动补全建议（`Ctrl + y` / `→` 接受建议） |
 | `zdharma-continuum/fast-syntax-highlighting` | 命令行实时语法高亮（配套 Catppuccin Mocha 主题：[`.config/fsh/catppuccin-mocha.ini`](./.config/fsh/catppuccin-mocha.ini)） |
 
 常用维护命令：`zinit self-update`（更新 Zinit）、`zinit update --parallel`（更新全部插件）、`fast-theme -s`（查看当前高亮主题）。
