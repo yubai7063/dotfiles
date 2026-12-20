@@ -15,7 +15,7 @@
 | **tree-sitter CLI** | `tree-sitter` | `nvim-treesitter` 编译安装解析器（需 `>= 0.26.1`，用 Homebrew 安装，**不要用 npm**） |
 | **C 编译器 / curl / tar** | `cc` / `curl` / `tar` | `nvim-treesitter` 下载与编译解析器；`mason.nvim` 安装 LSP |
 | **Node.js** | `node` | `copilot.lua`（需 `>= 18`）；`pyright`、`ts_ls` 语言服务器；部分解析器（如 `latex`）的生成 |
-| **Nerd Font** | - | `nvim-web-devicons`、`bufferline.nvim`、`snacks.nvim`、`render-markdown.nvim` 图标正常显示 |
+| **Nerd Font** | - | `nvim-web-devicons`、`bufferline.nvim`、`snacks.nvim`、`render-markdown.nvim` 图标正常显示；`neominimap.nvim` 小地图盲文字符渲染 |
 
 ### 可选依赖
 
@@ -53,7 +53,7 @@ nvim --headless "+Lazy! sync" +qa
 
 ## 常用操作：打开文件与切换 Buffer
 
-> 提示：当前配置未修改 `vim.g.mapleader`，因此 `<leader>` 默认为 `\`（反斜杠），例如 `<leader>ff` 即按 `\ff`。
+> 提示：当前配置已将 `vim.g.mapleader` 设为 `<Space>`（空格键），例如 `<leader>ff` 即按 `空格 + f + f`。
 
 ### 打开新文件 / 查找文件
 
@@ -117,3 +117,20 @@ nvim --headless "+Lazy! sync" +qa
 - `:Copilot status`：查看运行与认证状态
 - `:Copilot disable` / `:Copilot enable`：临时关闭 / 重新开启 Copilot
 - `:checkhealth copilot`：检查 Node.js、语言服务与登录健康状态
+
+## 代码小地图（neominimap.nvim）
+
+在右侧以侧边分屏（`layout = "split"`）显示当前文件的代码缩略图，默认开启，支持 Treesitter 语法高亮、LSP 诊断标记与鼠标点击跳转。
+
+### 快捷键
+
+| 快捷键 | 功能 |
+| :--- | :--- |
+| `<leader>mm` | 开关全局小地图（`Neominimap Toggle`） |
+| `<leader>mf` | 聚焦 / 取消聚焦小地图（`Neominimap FocusToggle`） |
+| `<leader>mw` | 开关当前窗口小地图（`Neominimap WinToggle`） |
+
+### 常用命令
+
+- `:Neominimap Toggle` / `Enable` / `Disable`：开关全局小地图
+- `:checkhealth neominimap`：检查小地图配置与集成状态
