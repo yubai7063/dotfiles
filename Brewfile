@@ -29,4 +29,6 @@ if OS.mac?
   cask "ghostty"
   cask "font-maple-mono-nf-cn"
   cask "squirrel-app"
+  cask "clash-verge-rev"
+  cask "iina"
 end
