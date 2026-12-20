@@ -37,11 +37,14 @@ return {
     -- 已安装的解析器会被跳过；安装为异步进行
     require("nvim-treesitter").install(parsers)
 
-    -- 为所有存在解析器的文件类型开启 treesitter 高亮
+    -- 为所有存在解析器的文件类型开启 treesitter 高亮与语法折叠
     vim.api.nvim_create_autocmd("FileType", {
       group = vim.api.nvim_create_augroup("user_treesitter_start", { clear = true }),
       callback = function(args)
-        pcall(vim.treesitter.start, args.buf)
+        if pcall(vim.treesitter.start, args.buf) then
+          vim.wo[0][0].foldmethod = "expr"
+          vim.wo[0][0].foldexpr = "v:lua.vim.treesitter.foldexpr()"
+        end
       end,
     })
   end,

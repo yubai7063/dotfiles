@@ -41,5 +41,13 @@ opt.undofile = true            -- 开启持久化撤销（关闭文件再重新�
 opt.swapfile = false           -- 关闭 .swp 交换文件，避免项目目录产生临时文件与冲突提示
 opt.autoread = true            -- 文件在外部被修改（如 git 切换分支或 cargo fmt）时自动重载
 
--- 8. 实用快捷键
+-- 8. 代码折叠（Treesitter 优先，无解析器时回退按缩进折叠）
+opt.foldenable = true          -- 启用代码折叠
+opt.foldmethod = "indent"      -- 默认按缩进折叠（treesitter.lua 中会自动升级为语法折叠）
+opt.foldlevel = 99             -- 打开文件时默认展开所有折叠
+opt.foldlevelstart = 99        -- 新建/切换缓冲区时默认展开所有折叠
+opt.foldcolumn = "1"           -- 在行号旁显示折叠状态列（配合 snacks.statuscolumn 支持点击）
+opt.foldtext = ""              -- 保留折叠首行原本的语法高亮
+
+-- 9. 实用快捷键
 vim.keymap.set("n", "<Esc>", "<cmd>nohlsearch<CR>", { desc = "清除搜索高亮" })

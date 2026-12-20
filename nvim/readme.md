@@ -118,6 +118,19 @@ nvim --headless "+Lazy! sync" +qa
 - `:Copilot disable` / `:Copilot enable`：临时关闭 / 重新开启 Copilot
 - `:checkhealth copilot`：检查 Node.js、语言服务与登录健康状态
 
+## 代码折叠（Treesitter）
+
+基于 Neovim 内置的 `vim.treesitter.foldexpr()` 按语法树自动识别函数、类、代码块与 Markdown 标题进行折叠（无对应解析器时自动回退为按缩进折叠）。打开文件时默认全部展开（`foldlevel = 99`），并在行号旁显示折叠列（配合 `snacks.nvim` 的 `statuscolumn` 支持鼠标点击）。
+
+### 常用快捷键（普通模式）
+
+| 快捷键 | 功能 |
+| :--- | :--- |
+| `za` | 切换当前代码块的折叠 / 展开 |
+| `zc` / `zo` | 折叠 / 展开当前代码块 |
+| `zM` / `zR` | 全部折叠 / 全部展开当前文件 |
+| `zj` / `zk` | 跳转到下一个 / 上一个折叠处 |
+
 ## 代码小地图（neominimap.nvim）
 
 在右侧以侧边分屏（`layout = "split"`）显示当前文件的代码缩略图，默认开启，支持 Treesitter 语法高亮、LSP 诊断标记与鼠标点击跳转。
