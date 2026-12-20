@@ -1,0 +1,7 @@
+\.git
+\.github
+\.gitignore
+(?i)readme\.md
+AGENTS\.md
+build
+\.DS_Store

@@ -28,4 +28,5 @@ brew "uv"
 if OS.mac?
   cask "ghostty"
   cask "font-maple-mono-nf-cn"
+  cask "squirrel-app"
 end

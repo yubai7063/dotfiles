@@ -1,0 +1,3 @@
+[submodule "rime-ice/Library/Rime"]
+	path = rime-ice/Library/Rime
+	url = https://github.com/iDvel/rime-ice.git

@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+export PATH="/opt/homebrew/bin:/usr/local/bin:$HOME/.local/bin:$PATH"
+
+ICLOUD_RIME_DIR="$HOME/Library/Mobile Documents/com~apple~CloudDocs/Rime"
+ICLOUD_SYNC_DIR="$ICLOUD_RIME_DIR/sync"
+LOCAL_RIME_DIR="$HOME/Library/Rime"
+LOG_DIR="$HOME/Library/Logs"
+LOG_FILE="$LOG_DIR/rime-sync.log"
+SQUIRREL_BIN="/Library/Input Methods/Squirrel.app/Contents/MacOS/Squirrel"
+
+mkdir -p "$LOG_DIR"
+
+log() {
+  local msg="[$(date '+%Y-%m-%d %H:%M:%S')] $*"
+  printf '%s\n' "$msg" | tee -a "$LOG_FILE"
+}
+
+if [[ ! -d "$ICLOUD_RIME_DIR" ]]; then
+  log "ERROR: iCloud Rime directory not found: $ICLOUD_RIME_DIR"
+  exit 1
+fi
+
+mkdir -p "$ICLOUD_SYNC_DIR" "$LOCAL_RIME_DIR"
+
+for rime_file in yubai.dict.yaml yubai_phrases.txt; do
+  if [[ -f "$ICLOUD_RIME_DIR/$rime_file" && ! -L "$LOCAL_RIME_DIR/$rime_file" ]]; then
+    ln -sf "$ICLOUD_RIME_DIR/$rime_file" "$LOCAL_RIME_DIR/$rime_file"
+    log "Linked $rime_file from iCloud."
+  fi
+done
+
+if [[ -x "$SQUIRREL_BIN" ]]; then
+  "$SQUIRREL_BIN" --sync
+  log "Triggered Squirrel user data sync to iCloud ($ICLOUD_SYNC_DIR)."
+else
+  log "ERROR: Squirrel binary not found at $SQUIRREL_BIN"
+  exit 1
+fi

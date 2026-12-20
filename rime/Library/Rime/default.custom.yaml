@@ -1,0 +1,48 @@
+# encoding: utf-8
+# Rime 全局个人补丁（不会在 update-rime-ice 更新时被覆盖）
+
+patch:
+  # 英文带连字符（如 rime-ice、my-app）时不打断输入，仿照内置 underscore 规则
+  recognizer/patterns/hyphen: '^[A-Za-z]+-.*'
+
+  # 使用 [ ] 翻页时，关闭与之冲突的「以词定字」默认快捷键
+  key_binder/select_first_character: ''
+  key_binder/select_last_character: ''
+
+  # 替换默认翻页键：取消 - = 翻页，改为 [ ] 翻页（保留其余默认快捷键）
+  key_binder/bindings:
+    # Tab / Shift+Tab 切换光标至下/上一个拼音
+    - { when: composing, accept: Shift+Tab, send: Shift+Left }
+    - { when: composing, accept: Tab, send: Shift+Right }
+
+    # Option/Alt + ←/→ 切换光标至下/上一个拼音
+    - { when: composing, accept: Alt+Left, send: Shift+Left }
+    - { when: composing, accept: Alt+Right, send: Shift+Right }
+
+    # 翻页 [ ]
+    - { when: has_menu, accept: bracketleft, send: Page_Up }
+    - { when: has_menu, accept: bracketright, send: Page_Down }
+
+    # 切换中英标点 / 简繁
+    - { when: always, toggle: ascii_punct, accept: Control+Shift+3 }
+    - { when: always, toggle: ascii_punct, accept: Control+Shift+numbersign }
+    - { when: always, toggle: traditionalization, accept: Control+Shift+4 }
+    - { when: always, toggle: traditionalization, accept: Control+Shift+dollar }
+
+    # 小键盘映射到主键盘
+    - { when: composing, accept: KP_0, send: 0 }
+    - { when: composing, accept: KP_1, send: 1 }
+    - { when: composing, accept: KP_2, send: 2 }
+    - { when: composing, accept: KP_3, send: 3 }
+    - { when: composing, accept: KP_4, send: 4 }
+    - { when: composing, accept: KP_5, send: 5 }
+    - { when: composing, accept: KP_6, send: 6 }
+    - { when: composing, accept: KP_7, send: 7 }
+    - { when: composing, accept: KP_8, send: 8 }
+    - { when: composing, accept: KP_9, send: 9 }
+    - { when: composing, accept: KP_Decimal, send: period }
+    - { when: composing, accept: KP_Multiply, send: asterisk }
+    - { when: composing, accept: KP_Add, send: plus }
+    - { when: composing, accept: KP_Subtract, send: minus }
+    - { when: composing, accept: KP_Divide, send: slash }
+    - { when: composing, accept: KP_Enter, send: Return }

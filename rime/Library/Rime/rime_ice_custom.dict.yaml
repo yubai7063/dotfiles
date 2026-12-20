@@ -1,0 +1,19 @@
+# Rime dictionary
+# encoding: utf-8
+#
+# 聚合词库：直接导入雾凇拼音所有子词库，并挂载位于 iCloud Drive 的个人词库 yubai.dict.yaml
+# 注意：Rime 的 import_tables 不会递归展开子词典中的 import_tables，因此需显式列出 cn_dicts/*
+
+---
+name: rime_ice_custom
+version: "2026-12-20"
+sort: by_weight
+import_tables:
+  - cn_dicts/8105     # 字表
+  - cn_dicts/base     # 基础词库
+  - cn_dicts/ext      # 扩展词库
+  - cn_dicts/tencent  # 腾讯词向量
+  - cn_dicts/others   # 一些杂项
+  - rime_ice          # 大写字母与数字造词
+  - yubai             # iCloud 个人词库
+...

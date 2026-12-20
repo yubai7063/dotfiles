@@ -1,0 +1,61 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+export PATH="/opt/homebrew/bin:/usr/local/bin:$HOME/.local/bin:$PATH"
+
+DOTFILES_DIR="${DOTFILES_DIR:-$HOME/dotfiles}"
+SUBMODULE_REL="rime-ice/Library/Rime"
+SUBMODULE_DIR="$DOTFILES_DIR/$SUBMODULE_REL"
+LOG_DIR="$HOME/Library/Logs"
+LOG_FILE="$LOG_DIR/rime-ice-update.log"
+SQUIRREL_BIN="/Library/Input Methods/Squirrel.app/Contents/MacOS/Squirrel"
+
+FORCE=false
+if [[ "${1:-}" == "--force" || "${1:-}" == "-f" ]]; then
+  FORCE=true
+fi
+
+mkdir -p "$LOG_DIR"
+
+log() {
+  local msg="[$(date '+%Y-%m-%d %H:%M:%S')] $*"
+  printf '%s\n' "$msg" | tee -a "$LOG_FILE"
+}
+
+if [[ ! -e "$SUBMODULE_DIR/.git" ]]; then
+  log "Initializing rime-ice submodule..."
+  git -C "$DOTFILES_DIR" submodule update --init --depth=1 "$SUBMODULE_REL"
+fi
+
+LOCAL_SHA="$(git -C "$SUBMODULE_DIR" rev-parse HEAD)"
+REMOTE_SHA="$(git -C "$SUBMODULE_DIR" ls-remote origin HEAD | awk '{print $1}')"
+
+if [[ -z "$REMOTE_SHA" ]]; then
+  log "ERROR: Failed to fetch remote HEAD for rime-ice submodule."
+  exit 1
+fi
+
+if [[ "$FORCE" == false && "$REMOTE_SHA" == "$LOCAL_SHA" ]]; then
+  log "rime-ice is already up to date (${REMOTE_SHA:0:7}). Use --force to resync."
+  exit 0
+fi
+
+log "Updating rime-ice submodule (${LOCAL_SHA:0:7} -> ${REMOTE_SHA:0:7})..."
+git -C "$DOTFILES_DIR" submodule update --remote --depth=1 "$SUBMODULE_REL"
+
+if command -v stow >/dev/null 2>&1; then
+  mkdir -p "$HOME/Library/Rime" "$HOME/Library/LaunchAgents" "$HOME/.local/bin"
+  (cd "$DOTFILES_DIR" && stow -R -t "$HOME" --ignore='(?i)^readme\.md$' rime-ice rime)
+  log "Restowed rime-ice and rime packages."
+else
+  log "WARNING: stow not found; skipped restowing."
+fi
+
+if [[ -x "$SQUIRREL_BIN" ]]; then
+  "$SQUIRREL_BIN" --reload
+  log "Triggered Squirrel reload."
+else
+  log "WARNING: Squirrel binary not found at $SQUIRREL_BIN"
+fi
+
+log "rime-ice update complete (${REMOTE_SHA:0:7})."

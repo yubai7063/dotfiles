@@ -1,0 +1,17 @@
+# encoding: utf-8
+# 雾凇拼音方案个人补丁（不会在 update-rime-ice 更新时被覆盖）
+
+patch:
+  # 使用聚合词库（rime_ice + iCloud 个人词库 yubai.dict.yaml）
+  translator/dictionary: rime_ice_custom
+
+  # 挂载位于 iCloud Drive 的私有自定义短语表（支持任意短码，如 mailg）
+  engine/translators/+:
+    - table_translator@yubai_phrase
+  yubai_phrase:
+    dictionary: ""
+    user_dict: yubai_phrases
+    db_class: stabledb
+    enable_completion: false
+    enable_sentence: false
+    initial_quality: 100

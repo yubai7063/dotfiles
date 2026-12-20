@@ -1,0 +1,56 @@
+# encoding: utf-8
+# 鼠须管个人外观补丁（不会在 update-rime-ice 更新时被覆盖）
+# 颜色格式为 0xAABBGGRR（BGR 顺序，AA 为透明度）
+
+patch:
+  style/color_scheme: macos_light
+  style/color_scheme_dark: macos_dark
+  style/candidate_list_layout: stacked
+  style/text_orientation: horizontal
+  style/inline_preedit: true
+  style/candidate_format: '[label] [candidate] [comment]'
+  style/translucency: true
+  style/mutual_exclusive: false
+  style/corner_radius: 8
+  style/hilited_corner_radius: 5
+  style/border_height: -1
+  style/border_width: 0
+  style/line_spacing: 3
+  style/spacing: 5
+  style/shadow_size: 0
+  style/font_face: ''
+  style/font_point: 14
+  style/label_font_face: '.AppleSystemUIFont'
+  style/label_font_point: 11
+  style/comment_font_face: '.AppleSystemUIFont'
+  style/comment_font_point: 11
+
+  preset_color_schemes/macos_light:
+    name: 'macOS 原生浅色／macOS Light'
+    color_space: display_p3
+    back_color: 0xD8FFFFFF                  # 半透明白（配合 translucency 呈现毛玻璃）
+    border_color: 0x26000000                # 极淡边框线
+    text_color: 0xFF3C3C3C                  # 拼音文字
+    hilited_text_color: 0xFF000000          # 高亮拼音
+    candidate_text_color: 0xFF1D1D1F        # 候选词（深炭黑）
+    hilited_candidate_text_color: 0xFFFFFFFF # 选中候选词（纯白）
+    hilited_candidate_back_color: 0xF2FF7A00 # macOS 原生蓝 (#007AFF)
+    label_color: 0x993C3C43                 # 序号（次级灰）
+    hilited_candidate_label_color: 0xD9FFFFFF # 选中序号（柔白）
+    comment_text_color: 0x803C3C43          # 注释（浅灰）
+    hilited_comment_text_color: 0xD9FFFFFF  # 选中注释（柔白）
+
+  preset_color_schemes/macos_dark:
+    name: 'macOS 原生深色／macOS Dark'
+    color_space: display_p3
+    back_color: 0xD4242424                  # 半透明深灰（配合 translucency 呈现深色毛玻璃）
+    border_color: 0x33FFFFFF                # 极淡浅色描边
+    text_color: 0xFFC7C7CC                  # 拼音文字
+    hilited_text_color: 0xFFFFFFFF          # 高亮拼音
+    candidate_text_color: 0xFFF2F2F7        # 候选词（柔白）
+    hilited_candidate_text_color: 0xFFFFFFFF # 选中候选词（纯白）
+    hilited_candidate_back_color: 0xF2FF840A # macOS 原生深色蓝 (#0A84FF)
+    label_color: 0x99EBEBF5                 # 序号（次级灰）
+    hilited_candidate_label_color: 0xD9FFFFFF # 选中序号（柔白）
+    comment_text_color: 0x80EBEBF5          # 注释（浅灰）
+    hilited_comment_text_color: 0xD9FFFFFF  # 选中注释（柔白）

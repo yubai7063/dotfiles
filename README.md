@@ -10,6 +10,8 @@ Personal dotfiles managed with [GNU Stow](https://www.gnu.org/software/stow/).
 - `starship` (`~/.config/starship.toml`)
 - `fastfetch` (`~/.config/fastfetch`)
 - `yazi` (`~/.config/yazi`)
+- `rime-ice` (`~/Library/Rime`, git submodule `iDvel/rime-ice`, macOS only)
+- `rime` (`~/Library/Rime`, `~/.local/bin`, `~/Library/LaunchAgents`, personal Rime patches & scripts, macOS only)
 
 ## Usage
 

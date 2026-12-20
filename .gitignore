@@ -9,10 +9,18 @@
 
 # Local-only overrides
 *.local
+!rime/.local/
 .env
 .env.*
 
 # Yazi downloaded plugins & flavors (managed via package.toml / ya pkg install)
 yazi/.config/yazi/plugins/
 yazi/.config/yazi/flavors/
+
+# Rime runtime / generated files
+rime/Library/Rime/build/
+rime/Library/Rime/*.userdb/
+rime/Library/Rime/sync/
+rime/Library/Rime/installation.yaml
+rime/Library/Rime/user.yaml
 .alma-snapshots
