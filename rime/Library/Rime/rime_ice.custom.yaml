@@ -15,3 +15,12 @@ patch:
     enable_completion: false
     enable_sentence: false
     initial_quality: 100
+
+  # 模糊音：前后鼻音（ang/an 同时涵盖 iang/ian、uang/uan）
+  speller/algebra/+:
+    - derive/ang$/an/
+    - derive/an$/ang/
+    - derive/eng$/en/
+    - derive/en$/eng/
+    - derive/ing$/in/
+    - derive/in$/ing/

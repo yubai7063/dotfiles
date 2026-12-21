@@ -108,6 +108,7 @@ launchctl bootout "gui/$(id -u)/com.iris.rime-sync"
 - **`default.custom.yaml`（快捷键与输入行为）**：
   - 候选词上下翻页改为 `[` / `]`（取消默认的 `-` / `=` 翻页，并关闭与之冲突的「以词定字」默认快捷键）
   - 新增 `recognizer/patterns/hyphen: '^[A-Za-z]+-.*'`，支持中文状态下输入带连字符的英文（如 `rime-ice`）而不打断输入
-- **`rime_ice.custom.yaml` & `rime_ice_custom.dict.yaml`（个人词库与私有短语挂载）**：
+- **`rime_ice.custom.yaml` & `rime_ice_custom.dict.yaml`（个人词库、私有短语与模糊音）**：
   - 将 `translator/dictionary` 指向聚合词库 `rime_ice_custom`，显式导入上游 `cn_dicts/*`、`rime_ice` 与 iCloud 个人词库 `yubai.dict.yaml`
   - 新增独立翻译器 `table_translator@yubai_phrase`（权重 100），挂载 iCloud 私有短语表 `yubai_phrases.txt`
+  - 开启前后鼻音模糊音（`an ↔ ang`、`en ↔ eng`、`in ↔ ing`，并涵盖 `ian ↔ iang`、`uan ↔ uang`）
