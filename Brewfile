@@ -31,4 +31,7 @@ if OS.mac?
   cask "squirrel-app"
   cask "clash-verge-rev"
   cask "iina"
+  cask "alma"
+  cask "magpie"
+  cask "ego-lite"
 end
