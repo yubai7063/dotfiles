@@ -3,6 +3,9 @@
 # 颜色格式为 0xAABBGGRR（BGR 顺序，AA 为透明度）
 
 patch:
+  # 关闭鼠须管自带的中英文状态提示弹窗，避免切换到系统 ABC 时闪现
+  show_notifications_when: never
+
   style/color_scheme: macos_light
   style/color_scheme_dark: macos_dark
   style/candidate_list_layout: stacked
