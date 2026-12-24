@@ -26,6 +26,8 @@ brew "uv"
 
 # macOS only (skipped automatically on Linuxbrew)
 if OS.mac?
+  tap "laishulu/homebrew"
+  brew "laishulu/homebrew/macism"
   cask "ghostty"
   cask "font-maple-mono-nf-cn"
   cask "squirrel-app"

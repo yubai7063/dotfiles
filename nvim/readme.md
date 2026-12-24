@@ -25,6 +25,7 @@
 | **utftex** | `utftex` | `render-markdown.nvim` 将 LaTeX 公式渲染为 Unicode 文本 |
 | **Rust 工具链** | `cargo` / `rustc` | `rust_analyzer` 分析 Rust 项目（建议用 `rustup` 安装） |
 | **unzip** | `unzip` | `mason.nvim` 解压部分 LSP 安装包 |
+| **macism** | `macism` | `im-select.nvim` 在退出插入模式时自动切回英文输入法（仅 macOS） |
 
 ## 安装依赖（macOS / Homebrew）
 
@@ -34,6 +35,11 @@ brew install neovim git ripgrep fd tree-sitter-cli node
 
 # 可选依赖
 brew install lazygit utftex
+
+# 可选依赖（macOS 输入法自动切换）
+brew tap laishulu/homebrew
+brew trust --formula laishulu/homebrew/macism
+brew install macism
 ```
 
 ## 应用配置与同步插件
@@ -130,3 +136,10 @@ nvim --headless "+Lazy! sync" +qa
 | `zc` / `zo` | 折叠 / 展开当前代码块 |
 | `zM` / `zR` | 全部折叠 / 全部展开当前文件 |
 | `zj` / `zk` | 跳转到下一个 / 上一个折叠处 |
+
+## 输入法自动切换（im-select.nvim）
+
+在 macOS 下配合 `macism`（`lua/plugins/im-select.lua`），当进入 Neovim、切回窗口、退出插入模式（`InsertLeave`）或退出命令行模式（`CmdlineLeave`）时，自动将系统输入源切回英文（`com.apple.keylayout.ABC`）。
+
+- 默认关闭「进入插入模式自动恢复上次输入法」（`set_previous_events = {}`），确保每次进入插入模式都从英文开始，不意外弹出中文。
+- 如需在进入插入模式时自动恢复上次使用的输入法，可将 `lua/plugins/im-select.lua` 中的 `set_previous_events` 改为 `{ "InsertEnter" }`。
