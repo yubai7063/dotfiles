@@ -2,6 +2,10 @@
 # Rime 全局个人补丁（不会在 update-rime-ice 更新时被覆盖）
 
 patch:
+  # 关闭左/右 Shift 内置切换中英文，统一用系统快捷键在 ABC 与鼠须管间切换
+  ascii_composer/switch_key/Shift_L: noop
+  ascii_composer/switch_key/Shift_R: noop
+
   # 英文带连字符（如 rime-ice、my-app）时不打断输入，仿照内置 underscore 规则
   recognizer/patterns/hyphen: '^[A-Za-z]+-.*'
 

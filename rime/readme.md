@@ -106,6 +106,7 @@ launchctl bootout "gui/$(id -u)/com.iris.rime-sync"
   - 竖排候选词列表（`candidate_list_layout: stacked`），字号与边距收紧（候选词 14pt、序号/注释 11pt、行距 3、圆角 8）
   - 保留中英文切换时的「中 / Ａ」状态提示弹窗，字体默认系统苹方并兼容彩色 Emoji
 - **`default.custom.yaml`（快捷键与输入行为）**：
+  - 关闭左/右 `Shift` 键内置切换中英文（`ascii_composer/switch_key/Shift_L`、`Shift_R` 设为 `noop`），统一由系统输入源在 ABC 与鼠须管间切换
   - 候选词上下翻页改为 `[` / `]`（取消默认的 `-` / `=` 翻页，并关闭与之冲突的「以词定字」默认快捷键）
   - 新增 `recognizer/patterns/hyphen: '^[A-Za-z]+-.*'`，支持中文状态下输入带连字符的英文（如 `rime-ice`）而不打断输入
 - **`rime_ice.custom.yaml` & `rime_ice_custom.dict.yaml`（个人词库、私有短语与模糊音）**：
