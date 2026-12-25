@@ -36,4 +36,5 @@ if OS.mac?
   cask "alma"
   cask "magpie"
   cask "ego-lite"
+  cask "winc"
 end
